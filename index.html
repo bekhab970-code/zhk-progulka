@@ -110,7 +110,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #acts .mo{display:none}#where,#demo{font-size:15px!important;margin-top:1px!important}#demo{color:#ffd9a6}
 .orb:not(.in) #demo{background:#0c1020e0;border-radius:14px;padding:7px 14px 8px;margin-top:10px!important;max-width:34ch;text-shadow:none;line-height:1.3}
 .in #brand{background:#0c1020d1;border-radius:16px;padding:9px 16px 11px;text-shadow:none;top:max(14px,env(safe-area-inset-top))}.in #rooms{left:350px}
-#osm{font-size:13px;color:#fff;text-shadow:0 0 6px #000,0 0 2px #000}#tip{border-radius:14px;background:#0c1020e6}#mini{border-radius:16px;background:#0c1020d1}#ask section,#lift section{border-radius:20px}#ask #msg{border-radius:10px}#phead{border-radius:16px;background:#0c1020d9}#obar,#oview{background:#0c1020d9}
+#osm{font-size:13px;color:#fff;text-shadow:0 0 6px #000,0 0 2px #000}#tip{border-radius:14px;background:#0c1020e6}#mini{border-radius:16px;background:#0c1020d1}#ask section,#lift section{border-radius:20px}#ask #msg{border-radius:10px}#phead{border-radius:16px;background:#0c1020d9;max-width:calc(100% - 2*var(--x) - 170px)}#obar,#oview{background:#0c1020d9}
 #plan{padding-top:max(16px,env(safe-area-inset-top))}#pnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin-bottom:12px}#pnav>div{display:flex;align-items:center;background:#ffffff1f;border-radius:24px;padding:3px}#pnav button{min-width:44px;min-height:40px;padding:0 16px;border-radius:21px}#pnav [aria-current]{background:var(--ink);color:#171b2b}#pnav [disabled]{opacity:.35;pointer-events:none}#pfl{min-width:5.2em;text-align:center;font-variant-numeric:tabular-nums}
 /* phone and small windows: one bar, lists open above it */
 #foot{align-items:center;justify-content:flex-end}#foot p{padding:0;position:absolute;left:0;bottom:4px;max-width:46ch}@media(max-width:1560px){#foot p{bottom:62px}}.orb:not(.in) #foot p{bottom:120px}.in #foot p{bottom:62px;max-width:44ch}.in.map #foot p{left:226px}.pri{background:var(--ink);color:#171b2b}
@@ -771,7 +771,7 @@ addEventListener('keyup',e=>{keys[e.code]=0});addEventListener('blur',()=>{for(c
 let RW=innerWidth;addEventListener('resize',()=>{const w=innerWidth!==RW;RW=innerWidth;if(w&&!busy&&!inside&&!app.classList.contains('planning')&&!orb)pick();fit();size()});
 
 // ================= rendered 360 panoramas of the best rooms
-const PANO=[['a',6,'B','Гостиная','105 м², Джапанди',.25],['b',8,'B','Гостиная','76,8 м², Ар-деко',0],['c',0,'A','Гостиная','131 м², Неоклассика',-1.05],['d',13,'B','Кухня-столовая','106,5 м², Эко',-.8],['e',1,'A','Спальня','115 м², Современная классика',0],['f',3,'A','Терраса','113,3 м², Тёмный контемпорари',.75]];
+const PANO=[['a',6,'B','Гостиная','105,1 м², Джапанди',.25],['b',8,'B','Гостиная','76,8 м², Ар-деко',0],['c',0,'A','Гостиная','131 м², Неоклассика',-1.05],['d',13,'B','Кухня-столовая','106,5 м², Эко',-.8],['e',1,'A','Спальня','115 м², Современная классика',0],['f',3,'A','Терраса','113,3 м², Тёмный контемпорари',.75]];
 const PU=SRC,PX={yaw:0,pit:0,fov:1.6,vy:0,vp:0,k:0,cache:{},pts:new Map(),pd:0,lt:0,auto:0,n:0};
 $('pstrip').innerHTML=PANO.map((p,i)=>`<button data-i="${i}" aria-label="${p[3]}, ${p[4]}"><img alt="" loading="lazy" src="${PU('p/'+p[0]+'-s.jpg')}"><span>${p[3]}</span></button>`).join('');
 // the drawing program; anything that fails is thrown, half-made parts are deleted
