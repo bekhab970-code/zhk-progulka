@@ -295,7 +295,7 @@ function gapOf(o){if(o.gap)return o.gap;const c=o.d.c,two=now.objs.some(q=>q!==o
 const cutAt=(c,a,b)=>{const ex=c[2]-c[0],ey=c[3]-c[1],dx=b[0]-a[0],dy=b[1]-a[1],q=dx*ey-dy*ex;if(Math.abs(q)<1e-7)return null;const t=((c[0]-a[0])*ey-(c[1]-a[1])*ex)/q,u=((c[0]-a[0])*dy-(c[1]-a[1])*dx)/q;return t>=0&&t<=1&&u>=0&&u<=1?t*Math.hypot(dx,dy):null};
 // one door at a time: only the first shut leaf that the way really crosses. Neighbours stay as they are
 function openOn(P,lim){let g=0;for(let i=1;i<P.length&&g<lim;i++){let b=null,m=lim-g;for(const o of shut()){const d=cutAt(gapOf(o),P[i-1],P[i]);if(d!=null&&d<m){m=d;b=o}}if(b)return setDoor(b,1);g+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])}}
-function ahead(x,y){gate(x,y);const b=[pos[0]+x*1.05,pos[1]+y*1.05];if(!route.length)openOn([pos,b],1.05);for(const o of now.objs)if(o.w?.x&&o.d.o&&crosses(o.sg,pos,b)&&now.j.doors.some(c=>crosses(c,pos,b)))draw(o,0)}
+function ahead(x,y){gate(x,y);const b=[pos[0]+x*1.05,pos[1]+y*1.05];if(!route.length)openOn([pos,b],.82);for(const o of now.objs)if(o.w?.x&&o.d.o&&crosses(o.sg,pos,b)&&now.j.doors.some(c=>crosses(c,pos,b)))draw(o,0)}
 function magnet(x,y,dt){let q=null,m=1.15;for(const c of now.j.doors){const a=[(c[0]+c[2])/2-pos[0],(c[1]+c[3])/2-pos[1]],l=Math.hypot(c[2]-c[0],c[3]-c[1]),u=[(c[2]-c[0])/l,(c[3]-c[1])/l],d=Math.hypot(...a),n=-u[1]*a[0]+u[0]*a[1];if(d<m&&(-u[1]*x+u[0]*y)*n>0&&Math.abs(-u[1]*x+u[0]*y)>.5){m=d;q=[u,a[0]*u[0]+a[1]*u[1]]}}if(!q)return;const s=Math.sign(q[1])*Math.min(Math.abs(q[1]),1.1*dt),p=[pos[0]+q[0][0]*s,pos[1]+q[0][1]*s];if(inV(...p))pos=p}
 let arrive=null,capT=0,capN=0;
 function goTo(x,y,cb,f){const p=path(x,y);if(!p)return false;route=p;arrive=cb||null;face=f??null;return true}
@@ -383,7 +383,7 @@ function under(ray,solid){let best=null,bd=4.6;for(const h of now.hots){if(!soli
 let hov=null;function hover(x,y){if(!inside||busy||drag&&drag.m>8){$('hint').hidden=true;hov=null;return}rc.setFromCamera(new T3.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),cam);const T_=performance.now();if(T_-(hover.t||0)<90)return;hover.t=T_;hov=under(rc.ray,0)&&under(rc.ray,1);const e=$('hint');e.hidden=!hov;gl.style.cursor=hov?'pointer':'';if(hov){e.innerHTML=hov.k==='exit'?ICX:'';e.append(nm(hov));e.style.left=Math.min(innerWidth-190,x+18)+'px';e.style.top=y+14+'px'}}
 // ---- every frame
 function tick(dt,t){TM.value=t/1000%3600;const F=now;for(const o of F.objs){const g=o.d.o?1:0;if(o.t!==g){const v=(o.w?.75:o.d.k==='lift'?1.1:1.9)*dt;o.t=Math.abs(g-o.t)<v?g:o.t+Math.sign(g-o.t)*v;pose(o)}}
- if(route.length)openOn([pos,...route.slice(0,3)],1.05);
+ if(route.length)openOn([pos,...route.slice(0,3)],.82);
  for(const[i,r]of F.rm.entries()){if(r.lamp.value!==r.to){r.lamp.value=Math.abs(r.to-r.lamp.value)<dt*7?r.to:r.lamp.value+Math.sign(r.to-r.lamp.value)*dt*7;if(r.lamp.value===r.to)recap=[F,i]}r.n=0;for(const c of r.dc.value)c.set(0,0,0)}
  const put=(m,p,c,q)=>{const r=F.rm[m];if(r.n>1)return;r.dl.value[r.n].set(...p,q);r.dc.value[r.n++].set(...c)};
  for(const h of F.hots){if(!h.fx)continue;h.v+=((h.on?1:0)-h.v)*Math.min(1,dt*(h.k==='fire'?2.5:7));if(h.v<.01&&!h.on)h.v=0;h.fx.visible=h.v>.01;if(!h.fx.visible)continue;h.fx.traverse(m=>{if(m.material)m.material.uniforms.k.value=h.v});const n=[-Math.sin(h.a),Math.cos(h.a)];
